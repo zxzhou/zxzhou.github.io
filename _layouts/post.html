@@ -1,18 +1,4 @@
 ---
 layout: default
 ---
-
-<article class="content">
-	<header class="mb-5">
-		<h1 class="title is-3">{{ page.title }}</h1>
-		{% if page.excerpt %}
-		<p class="subtitle is-5">{{ page.excerpt }}</p>
-		{% endif %}
-		<p class="subtitle is-6 has-text-grey">
-			<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>
-			<span>by Dave Zhou</span>
-		</p>
-	</header>
-	{{ content }}
-	<p class="mt-5"><a href="{{ '/blogs/' | relative_url }}">← Back to Blog</a></p>
-</article>
+<article class="post wrap"><header class="post-header"><a class="eyebrow" href="{{ '/blogs/' | relative_url }}">← ALL WRITING</a><h1>{{ page.title }}</h1>{% if page.excerpt %}<p class="post-deck">{{ page.excerpt | strip_html }}</p>{% endif %}<div class="post-byline"><span>Dave Zhou</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time></div></header><div class="prose">{{ content }}</div><a class="post-back text-link" href="{{ '/blogs/' | relative_url }}">← Back to all writing</a></article>

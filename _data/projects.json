@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Context Infrastructure Loop",
+    "description": "File-based operating system for AI-assisted work: durable rules, user context, reusable skills, workspace routing, local tools, scheduled agent loops, and compact traces for auditable AI workflows.",
+    "url": "https://github.com/zxzhou/context-infra-loop"
+  },
+  {
+    "title": "vLLM Offline Inference Framework",
+    "description": "Production-ready, CLI-driven Python framework for large-scale offline LLM inference using vLLM. Data & tensor parallelism, GPU isolation, HuggingFace chat templates, single config file.",
+    "url": "https://github.com/zxzhou/vllm_batch_inference"
+  },
+  {
+    "title": "Auto YouTube Summary Email Agent",
+    "description": "Monitors YouTube channels, extracts transcripts, auto-detects content type (stocks, crypto, podcast, etc.), generates AI summaries via Gemini/OpenAI/Claude, and emails them to you.",
+    "url": "https://github.com/zxzhou/AutoYoutubeSummaryEmailAgent"
+  },
+  {
+    "title": "CVPR 2024 Paper Scraper",
+    "description": "Web scraper to extract paper info (titles, authors, abstracts, PDF links) from the CVPR 2024 Open Access site. Parallel workers, incremental CSV save, duplicate prevention.",
+    "url": "https://github.com/zxzhou/cvpr2024-paper-scraper"
+  },
+  {
+    "title": "Image Analyzer",
+    "description": "Desktop app using Google Gemini to analyze images with custom prompts. Tkinter GUI, secure API key via .env, real-time analysis.",
+    "url": "https://github.com/zxzhou/image-analyzer"
+  },
+  {
+    "title": "Instagram Image Downloader",
+    "description": "Download all images from a public Instagram account. Instaloader, Selenium browser automation, or HAR parser; anti-bot measures and rate limiting.",
+    "url": "https://github.com/zxzhou/instagram-image-downloader"
+  },
+  {
+    "title": "NewsSense AI",
+    "description": "Personalized news discovery: keyword-based fetch, AI summaries and sentiment via Gemini, relevance scoring. Streamlit dashboard. Reduces time-to-insight.",
+    "url": "https://github.com/zxzhou/newssense-ai"
+  },
+  {
+    "title": "Pi Day Circle Drawer",
+    "description": "Draws a near-perfect circle in the Pi Day Challenge game. Playwright or PyAutoGUI; optimal center/radius, smooth 1000-point circle, auto browser control.",
+    "url": "https://github.com/zxzhou/pi-day-circle-drawer"
+  },
+  {
+    "title": "Resume Refiner",
+    "description": "AI-powered resume optimization for job descriptions. Next.js, Gemini/Grok/DeepSeek, chat refinement, JD URL scraping. Tailored bullet points in real time.",
+    "url": "https://github.com/zxzhou/resume-refiner"
+  },
+  {
+    "title": "Search Query Redirect",
+    "description": "Extract search query from current page and redirect to another engine. Bookmarklet, console script, or extension. Supports Google, Bing, DuckDuckGo, and more.",
+    "url": "https://github.com/zxzhou/search-query-redirect"
+  },
+  {
+    "title": "Student Homework Manager",
+    "description": "Colab app for teachers: find missing homework, plot score trends, natural-language data chat. Merge new data from CSV (e.g. from AI-processed photos).",
+    "url": "https://github.com/zxzhou/student-homework-manager"
+  },
+  {
+    "title": "Text-to-SQL Evaluator",
+    "description": "Evaluation framework for text-to-SQL agents: execution accuracy, VES, F1 content match, FLEX, LLM-as-judge (Claude via Bedrock). Athena executor, async rate limiting.",
+    "url": "https://github.com/zxzhou/text-to-sql-evaluator"
+  }
+]
