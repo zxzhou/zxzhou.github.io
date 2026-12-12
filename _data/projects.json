@@ -7,7 +7,7 @@
   {
     "title": "vLLM Offline Inference Framework",
     "description": "Production-ready, CLI-driven Python framework for large-scale offline LLM inference using vLLM. Data & tensor parallelism, GPU isolation, HuggingFace chat templates, single config file.",
-    "url": "https://github.com/zxzhou/vllm_batch_inference"
+    "url": "https://github.com/zxzhou/vllm_bactch_inference"
   },
   {
     "title": "Auto YouTube Summary Email Agent",
