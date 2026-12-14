@@ -1,0 +1,338 @@
+[
+  {
+    "week": "2026-06-07",
+    "url": "https://www.anthropic.com/engineering/multi-agent-research-system",
+    "source": "Anthropic",
+    "title": "When parallel research pays off",
+    "summary": [
+      "A broad research question can send a single agent down the first promising path it finds. By the time it explores a competing explanation, earlier search results may already fill much of its context. Anthropic gives a lead agent the job of identifying directions that other agents can explore independently.",
+      "Each worker gets a specific question, a search scope and an expected form for its findings. It examines sources in its own context and returns a condensed account. The lead compares those accounts, assigns follow-up searches where gaps remain and passes the finished report to a separate agent for citation checks.",
+      "On Anthropic’s internal research evaluation, a team led by Opus 4 with Sonnet 4 workers scored 90.2% higher than Opus 4 alone. That gain came with a large token budget. Anthropic observed roughly fifteen times the token use of ordinary chat for multi-agent work, compared with four times for a single agent."
+    ],
+    "why": "I’d split a survey of ten competing products this way. For a single chain of reasoning, every handoff adds a chance to lose an assumption the next step needs."
+  },
+  {
+    "week": "2026-06-14",
+    "url": "https://netflixtechblog.com/the-ai-evolution-of-graph-search-at-netflix-d416ec5b1151",
+    "source": "Netflix",
+    "title": "From a search question to a checked query",
+    "summary": [
+      "Someone searching the Netflix catalog for American robot movies from the 1990s has supplied several filters in a single sentence. The search platform needs an exact date interval, a content type and values that match its vocabulary for countries and themes. Some indexes expose hundreds of possible fields.",
+      "Netflix derives descriptions, data types and allowed values from the GraphQL definition behind each index. It retrieves the relevant subset for a question and asks a language model to produce a filter in the language the existing search engine understands.",
+      "A parser turns the proposed filter into a tree so the system can check field names, operators and values against the index. The interface also makes the interpretation visible. That gives the person searching a chance to correct a perfectly legal filter that used the wrong meaning of a term."
+    ],
+    "why": "I’d show the translated filters even when the search returns plenty of results. A long list of plausible movies gives someone little reason to suspect that the system interpreted “American” as a release market when they meant country of origin."
+  },
+  {
+    "week": "2026-06-21",
+    "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+    "source": "Anthropic",
+    "title": "Keep intermediate data out of the prompt",
+    "summary": [
+      "Moving a meeting transcript from Google Drive into a Salesforce record sounds like a simple copy. With direct tool calls, the model may read the entire transcript in one result and then reproduce it as the argument to the next call. A long meeting can consume much of the context window without requiring any judgment about its contents.",
+      "Anthropic exposes tools as functions in a directory the agent can explore. The agent reads the signatures it needs and writes a small program to pass the document directly between services. That program can also filter rows or wait for a job to finish before returning a compact result.",
+      "In Anthropic’s example, loading tools on demand and doing the transfer in code brought token use down from 150,000 to 2,000. Running generated code introduces its own work. The environment needs isolation, resource limits and rules about where the program may send data."
+    ],
+    "why": "When a task asks for the total of a spreadsheet column, I want the model to see the sum. Sending it thousands of cells adds cost and exposes data that played no role in the decision."
+  },
+  {
+    "week": "2026-06-28",
+    "url": "https://shopify.engineering/building-production-ready-agentic-systems",
+    "source": "Shopify",
+    "title": "How Sidekick tests a change before launch",
+    "summary": [
+      "Each new capability in Shopify’s Sidekick brought more instructions about when to use a tool and how to handle unusual cases. Eventually, guidance for one merchant task started interfering with unrelated work. Shopify moved some instructions into the results returned by tools, so the agent encounters a rule when it reaches the step where that rule applies.",
+      "Testing that change required conversations that could take different turns. A fixed transcript breaks down when a new version of Sidekick asks a different follow-up question. Shopify built a simulator that extracts a merchant’s goal from a real conversation and pursues it against each candidate version.",
+      "The team uses human ratings to calibrate automated judges and checks concrete properties such as whether generated code passes syntax validation. Replaying the same goals makes it possible to compare prompt changes and tool designs before merchants encounter them."
+    ],
+    "why": "A simulator lets a team repeat a difficult conversation. The next question I’d ask is how often that conversation still happens in production. An outdated test mix can reward the wrong changes."
+  },
+  {
+    "week": "2026-07-05",
+    "url": "https://cloud.google.com/blog/products/ai-machine-learning/how-siemens-sliced-the-elephant-modernizing-legacy-code-with-agentic-workflows",
+    "source": "Google Cloud",
+    "title": "Tracing dependencies before editing legacy code",
+    "summary": [
+      "Changing the logic behind an industrial control panel can affect modules that never mention the panel by name. Siemens also has to account for design documents and requirements written years before the current code. A search for similar passages can find the obvious implementation and still miss a dependency.",
+      "Siemens built a graph in Spanner linking classes to files, modules and documentation. An agent can search for an exact symbol, find related concepts through vector search and follow graph edges to see which other parts of the application depend on that symbol.",
+      "The workflow begins with an assessment of what a proposed change could affect. A second agent uses that assessment to divide the migration into smaller edits, each with its own requirements and relevant code. Engineers can review the scope before implementation, when correcting a missed dependency still means changing the plan."
+    ],
+    "why": "I’d ask a reviewer to check the list of affected modules before reviewing a patch. It’s much easier to spot a missing caller there than to notice the absence of a file in a long code diff."
+  },
+  {
+    "week": "2026-07-12",
+    "url": "https://research.google/blog/unlocking-dependable-responses-with-gemini-enterprise-agent-platforms-agentic-rag/",
+    "source": "Google Research",
+    "title": "When should a retrieval system stop looking?",
+    "summary": [
+      "Consider a question about which assets belong to a project. A planning document may give the project’s internal ID, while an inventory system stores the assets under that ID. Searching both systems with the original project name could return pages of relevant text and still miss the answer.",
+      "Google’s retrieval system first decides whether a single lookup will do. For harder questions, a planner identifies the missing facts, rewrites the request into smaller searches and chooses where to run them. A separate check asks whether the passages collected so far support an answer. If a fact is missing, the next search can use what the system just learned.",
+      "Google tested this on 824 questions from FramesQA. With the documents spread across four collections, the system answered 90.1% correctly, close to its result with everything in one collection. The experiment isolates how well the planner handles the extra choice of where to look."
+    ],
+    "why": "I’d log which part of the question remained unanswered at each step. That makes it easier to tell when another search could help and when the source material simply lacks the answer."
+  },
+  {
+    "week": "2026-07-19",
+    "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+    "source": "Anthropic",
+    "title": "Designing tools an agent can choose between",
+    "summary": [
+      "Imagine an agent trying to find a colleague’s email address. A tool that lists employees forces it to work through pages of names and carry irrelevant records in its context. A search tool that accepts a name and returns a few identifying details turns the same task into a much smaller decision.",
+      "Anthropic builds early versions of tools and lets agents use them on realistic, multi-step tasks. The team reads the transcripts alongside completion rates, time spent and token usage. Repeated calls can reveal a missing filter. A string of invalid arguments can expose an ambiguous parameter description.",
+      "Those observations guide changes to tool names, result formats and errors. The team then runs a separate set of tasks that played no part in the edits. That last check helps establish whether the interface improved for new requests as well as the examples that inspired the fix."
+    ],
+    "why": "When two tools look interchangeable, adding examples to the prompt creates a maintenance cost for every caller. Clarifying the distinction in the tools themselves fixes it once."
+  },
+  {
+    "week": "2026-07-26",
+    "url": "https://www.snowflake.com/en/blog/engineering/ai-agent-evaluation-gpa-framework",
+    "source": "Snowflake",
+    "title": "Where did the agent first go wrong?",
+    "summary": [
+      "An agent answering a sales question might choose the correct database, query the wrong date range and produce a polished report. Scoring the finished report can flag the bad number. It gives the developer little help locating the step that introduced it.",
+      "Snowflake breaks evaluation into goal, plan and action. One set of checks asks whether the answer addresses the request and follows from the evidence. Another examines the proposed steps and tool choices. A third compares the calls the agent actually made with what its plan required, including the arguments it supplied.",
+      "On the TRAIL test set, Snowflake’s judges detected 267 of 281 errors that people had annotated. They located the responsible part of the trace for 241 errors, compared with 138 for the baseline judges. The gap between detecting and locating a mistake matters when debugging a long run."
+    ],
+    "why": "If the plan says “last quarter” and the tool receives this month’s dates, I’d test how the agent builds its arguments. If the plan itself says “this month,” the first place to look is how the agent interpreted the question."
+  },
+  {
+    "week": "2026-08-02",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "source": "Anthropic",
+    "title": "Testing an agent that takes a different path each time",
+    "summary": [
+      "Two coding agents can fix the same bug through entirely different edits. A test that demands one sequence of tool calls will reject some working solutions. Anthropic starts with a task and a clean environment, runs the agent several times, then inspects the outcome with tests, model graders or human review.",
+      "Repeated runs expose two different kinds of reliability. A coding assistant that proposes several patches may be useful if at least one passes the test suite. An agent changing a customer record needs to get the update right every time. The same set of runs can produce very different scores under those two requirements.",
+      "Anthropic also recommends reading the transcripts behind failures. Sometimes an agent finds a valid solution that the grader missed. In other cases a leftover file from an earlier run makes a task look deceptively easy."
+    ],
+    "why": "For a booking task, the most useful assertion is that exactly one reservation exists for the requested date. A transcript can sound convincing even after two successful bookings."
+  },
+  {
+    "week": "2026-08-09",
+    "url": "https://shopify.engineering/sidekicks-continual-learning-loop",
+    "source": "Shopify",
+    "title": "Turning failed conversations into training examples",
+    "summary": [
+      "A merchant asks which products are about to run out. Shopify’s Sidekick has to write a GraphQL query, run it against the merchant’s store and explain what came back. A poor answer could come from a missing filter, an incomplete result or a perfectly good query followed by a misleading explanation.",
+      "Shopify has people score real conversations against separate criteria for those failures. The team calibrates automated graders against those ratings and checks whether they reproduce the outcomes of earlier experiments. Low-scoring conversations then become material for repair. Models critique the failed attempt and propose a better sequence of actions.",
+      "The corrected examples help train a smaller model for this specific job. Shopify estimates that serving this traffic with the specialist would cost about $1 million a year, compared with $27 million at frontier-model token prices. That estimate covers serving. The team still has to collect corrections and maintain the graders."
+    ],
+    "why": "The judgment call is which corrections deserve to become training data. A recurring mistake can teach a useful rule. A one-off workaround can teach the model to repeat an exception."
+  },
+  {
+    "week": "2026-08-16",
+    "url": "https://engineering.atspotify.com/2026/6/encoding-your-domain-expert-the-context-layer-behind-spotifys-data-assistant",
+    "source": "Spotify Engineering",
+    "title": "Who decides what a metric means?",
+    "summary": [
+      "Spotify has more than 70,000 datasets. A column called “user” tells an assistant little about which accounts to count, which test IDs to exclude or how the podcasts team defines an active listener. Those choices used to send people back to a domain expert even after they had working SQL.",
+      "Spotify organized the assistant’s knowledge by domain. Named owners choose the tables, documentation and example queries for each area. The assistant selects the relevant group before writing SQL, then shows the answer alongside the query and sources. It can also tell the user when the question falls outside its coverage.",
+      "The team tried mining past queries to expand that example library. Curators accepted just 12.5% of the proposed question and SQL pairs. The rest included debugging sessions, one-off analyses and queries that ran successfully but would teach someone else a misleading pattern."
+    ],
+    "why": "Query frequency can be a misleading way to rank examples. A broken dashboard can produce hundreds of near-identical debugging queries. One reviewed example from the person who owns the metric can be a better guide."
+  },
+  {
+    "week": "2026-08-23",
+    "url": "https://engineering.atspotify.com/2026/7/indexing-the-data-lake-for-online-point-queries",
+    "source": "Spotify Engineering",
+    "title": "Looking up one record in a data lake",
+    "summary": [
+      "A listener asks what they played last summer. Their history sits in a data lake organized by day. Even if a reader knows exactly which file contains that listener’s records on each day, it still has to locate those rows inside dozens of large files. Reading file metadata and scanning the user ID columns can take longer than fetching the songs.",
+      "Spotify’s Random Access Parquet builds an index alongside the existing files. A lookup returns file locations and row numbers. Cached metadata translates those row numbers into the pages holding the requested columns, so the reader can fetch just those byte ranges in parallel.",
+      "The team pays the discovery cost as data arrives. New batches add index entries without forcing a rewrite of old Parquet files. Analytics jobs can continue scanning the same files, while an interactive service can retrieve a small slice of one listener’s history."
+    ],
+    "why": "This could spare a team a second copy of a large dataset. The trade-off I’d test first is how reliably the index tracks files as background jobs rewrite them."
+  },
+  {
+    "week": "2026-08-30",
+    "url": "https://shopify.engineering/gisting",
+    "source": "Shopify",
+    "title": "Why a cached prompt still costs time",
+    "summary": [
+      "Shopify’s GraphQL agent carried about 6,000 tokens of instructions into every conversation. Caching those instructions helped the model start answering sooner. As it generated each subsequent token, though, the GPU still had to read the attention state for the long prompt. That repeated work grew more expensive as more requests ran together.",
+      "Shopify trained a set of about 1,500 special tokens to stand in for the instructions. The team ran the same examples with the full prompt and the shorter version, adjusting only the new token embeddings until the model’s predictions closely matched. The model weights stayed fixed.",
+      "At 350 requests per minute, median time to the first token fell from 438 to 354 milliseconds. The bigger gain came over the full response, where median latency fell from 6.8 to 4.2 seconds. Shopify says the resulting throughput let it serve this traffic with 14% fewer GPUs."
+    ],
+    "why": "I’d use this approach for a long prompt whose rules stay stable across millions of calls. For a policy that changes every week, the cost of retraining and checking the compressed version could easily eat into the savings."
+  },
+  {
+    "week": "2026-09-06",
+    "url": "https://www.datadoghq.com/blog/engineering/mcp-server-agent-tools/",
+    "source": "Datadog",
+    "title": "What an agent needs from a log search",
+    "summary": [
+      "Datadog’s first agent tools closely followed the APIs people used to build dashboards. A request for ten log entries seemed small, yet one unusually long message could take up most of an agent’s available context. Limiting the number of rows gave little control over how much text came back.",
+      "The team redesigned pagination around a token budget and used compact formats for repeated fields. It also gave agents ways to aggregate data at the source. A question about which service produced the most errors can now return counts across the full time range, followed by examples from the service in question.",
+      "The changes extend to failed requests. A tool can explain which part of a query needs repair, and an agent can look up the relevant documentation on demand. That keeps detailed syntax guidance out of every unrelated conversation."
+    ],
+    "why": "Ten error logs can show what a failure looks like. To tell whether it affects one host or an entire region, I’d start with counts grouped by location."
+  },
+  {
+    "week": "2026-09-13",
+    "url": "https://engineering.fb.com/2026/09/02/ml-applications/organizational-second-brain-ai-learns-from-experts",
+    "source": "Meta Engineering",
+    "title": "How expert corrections become regression tests",
+    "summary": [
+      "An expert reviewing a policy question usually knows both the rule and the order in which to check its exceptions. Searching for nearby paragraphs may recover the rule while missing the threshold that determines whether it applies. Meta’s early system loaded a large mix of documents for every assessment.",
+      "The revised design keeps facts and procedures in separate files. Each step of a procedure points to the definitions and examples needed at that point. When the evidence leaves room for interpretation, the workflow pauses so an expert can review the reasoning before it continues.",
+      "A correction starts a small proposed edit. The team replays the original case, checks earlier decisions for regressions and submits the change for review. Once accepted, the case joins the test suite. That gives future edits a specific example of the judgment the expert wanted to preserve."
+    ],
+    "why": "For any proposed rule change, I’d want to see the case it fixes and a similar case whose answer should stay the same. That pair tells a reviewer much more about the intended boundary than the new wording alone."
+  },
+  {
+    "week": "2026-09-20",
+    "url": "https://developers.openai.com/cookbook/examples/audio/voice_agent_evaluation",
+    "source": "OpenAI",
+    "title": "What a voice transcript leaves out",
+    "summary": [
+      "A voice assistant can say it changed a reservation while the booking system still shows the old time. A transcript might even include the customer’s correction word for word. What it leaves out is whether that correction arrived before the assistant committed the change.",
+      "OpenAI’s guide starts with a repeatable audio clip and checks the tool arguments, the resulting application state and what the assistant tells the caller. Replaying a recording of a real speaker adds natural pauses, accents and background noise while keeping the expected outcome fixed.",
+      "The most demanding tests let both sides speak at once. A simulated caller can interrupt an answer or correct a detail halfway through a turn. The evaluator can then line up the audio with the tool events to distinguish a missed interruption from a backend that acted on an outdated request."
+    ],
+    "why": "I’d save the audio and the application events from the same failed call. If replaying the recording alone makes the problem disappear, the next experiment is to vary how long the tool takes to respond."
+  },
+  {
+    "week": "2026-09-27",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reduce-llm-latency-with-prefix-aware-routing-on-amazon-sagemaker-inference/",
+    "source": "AWS",
+    "title": "Routing requests to a warm prefix cache",
+    "summary": [
+      "A support assistant might put the same lengthy policy manual before every new question. A serving engine can keep the attention state computed for that shared text in GPU memory. The next request benefits only if it reaches a machine that still has the relevant state.",
+      "With random routing, several replicas spend time processing the same manual independently. SageMaker fingerprints the start of a request and uses that fingerprint to favor a consistent destination. It can divert traffic when a popular prefix sends too many requests to one machine.",
+      "AWS tested this on seven instances serving Llama 3.1 70B with prefix caching enabled. In one workload the cache hit rate rose from about 25% to 82%. Across the tests, median time to the first token fell by up to 77%, while the routing step added about one to two milliseconds per request."
+    ],
+    "why": "A popular prompt can also create a queue on one worker. The routing decision comes down to how much prefill time a cache hit saves compared with the extra wait."
+  },
+  {
+    "week": "2026-10-04",
+    "url": "https://careersatdoordash.com/blog/building-ask-doordash-part-6-grocery-reorder-case-study",
+    "source": "DoorDash",
+    "title": "What can a grocery app predict before you open it?",
+    "summary": [
+      "Six cartons of milk in one order and one carton in each of six orders add up to the same quantity. Only the second pattern gives a grocery assistant strong evidence of a weekly habit. DoorDash’s original agent worked through distinctions like this while the customer waited for a shopping list.",
+      "The team moved that reasoning into a batch job. It looks back over 90 days of orders, infers which purchases are likely to recur and saves a checked list of candidates. When the customer opens the app, the system matches those candidates to products the chosen store actually carries that day.",
+      "A dedicated reorder button already tells the app what the customer wants. That path can skip the conversation and build an editable list in roughly two seconds, down from sixteen. A free-form request can still go through the agent when the customer needs something different."
+    ],
+    "why": "A customer’s preference for a brand of milk may hold for months. A store can run out in minutes. That difference tells me which decisions I can safely precompute."
+  },
+  {
+    "week": "2026-10-11",
+    "url": "https://careersatdoordash.com/blog/inside-vera-doordashs-data-agent/",
+    "source": "DoorDash",
+    "title": "How Vera learns which tables to trust",
+    "summary": [
+      "At DoorDash, several tables can appear to answer the same question about orders. One may count deliveries, another items, and a third refunds. Giving a model SQL access leaves it to infer which definition the person asking the question actually meant.",
+      "Vera searches two sources in parallel. One contains human guidance from code and internal documentation. The other describes tables, usage patterns and the joins people use in practice. Vera checks the generated query against that curated set of sources and blocks access to tables the team has yet to verify.",
+      "Domain experts contributed more than 1,900 evaluation cases across 19 business areas. DoorDash reports that Vera’s pass rate rose from 43% to 90% as the test set quadrupled. Both the underlying models and the surrounding data infrastructure changed over that period, so the numbers describe the system’s progress across several releases."
+    ],
+    "why": "A query can execute successfully and still double revenue by joining at the wrong level. I’d save that failed question alongside the join rule so the team can catch the same mistake later."
+  },
+  {
+    "week": "2026-10-18",
+    "url": "https://shopify.engineering/shopgym",
+    "source": "Shopify",
+    "title": "A storefront you can reset between agent runs",
+    "summary": [
+      "A shopping agent that finds the right size today may fail tomorrow because the store changed its filters or sold the last item. Shopify wanted to run repeatable comparisons while retaining the navigation quirks that make shopping on the web difficult.",
+      "ShopGym first sends agents to explore a real storefront. They record how search, filters and pagination behave, along with catalog statistics such as product counts and price ranges. They leave out names and URLs. A second set of agents uses that specification to generate a fictional store, checking the pages in a browser as they build.",
+      "Shopify then creates tasks inside the new store, from simple lookups to shopping trips that require several decisions. Evaluators can reset the store between attempts and inspect what ended up in the cart. The remaining question is how closely the synthetic stores reproduce the difficulties agents encounter on live sites."
+    ],
+    "why": "I’d replay a sample of the same tasks against live stores periodically. If agents keep getting better in the sandbox while real shoppers still run into the same problems, the next thing to improve is the benchmark."
+  },
+  {
+    "week": "2026-10-25",
+    "url": "https://www.langchain.com/blog/building-long-running-agents-with-scaledown-and-deep-agents",
+    "source": "LangChain",
+    "title": "Small models for the repetitive parts of a long task",
+    "summary": [
+      "A coding agent may fetch a whole documentation page to check one parameter. That page can stay in the conversation through dozens of later steps. Calling the planning model again to summarize every such result saves context but adds another expensive request each time.",
+      "ScaleDown adds smaller models to the middleware around a LangChain agent. A tool call can carry a question describing what the agent needs from the result. Once the tool returns, a specialist extracts the relevant material. A separate step condenses older messages while keeping the most recent exchanges intact.",
+      "The same approach handles decisions about progress. A classifier checks whether the agent is moving forward, repeating a failed action or drifting away from the goal. Depending on its confidence, the runtime can offer a hint or stop the run. The larger model keeps responsibility for planning and writing."
+    ],
+    "why": "A compression step can save tokens on every later turn. It can also discard a requirement that only matters at the end. I’d test whether the final output still honors those early constraints."
+  },
+  {
+    "week": "2026-11-01",
+    "url": "https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf",
+    "source": "Netflix",
+    "title": "Connecting a production incident to a deployment",
+    "summary": [
+      "When playback degrades, a Netflix engineer may have to connect a client experiment, a recent deployment and errors in a service several calls away. Even when each monitoring tool has the right data, one tool’s service name may correspond to several clusters in another. Engineers spent much of an investigation rebuilding those relationships.",
+      "Netflix defined a common vocabulary for the entities in its operational systems and the relationships between them. A graph ties metrics, traces and alerts to deployments, owners and previous incidents. Where a relationship comes from less structured evidence, the system can retain its origin and confidence.",
+      "That gives an investigator a starting point. They can follow a change through the affected services and inspect the evidence behind each proposed explanation. The graph narrows the search, while the engineer still has to establish which change actually caused the regression."
+    ],
+    "why": "I’d want an incident report to show when each dependency was last observed. An outdated link to a retired service can send an on-call engineer in the wrong direction at exactly the moment they have the least time to check it."
+  },
+  {
+    "week": "2026-11-08",
+    "url": "https://www.uber.com/gb/en/blog/evolution-and-scale-of-ubers-delivery-search-platform",
+    "source": "Uber",
+    "title": "Shipping a search model and its index together",
+    "summary": [
+      "Uber Eats computes vectors for catalog items in batches and generates a vector for each search query as it arrives. A new model changes where items belong in that space. During a rollout, a freshly upgraded query service can end up searching a catalog encoded by its predecessor.",
+      "Uber builds a complete replacement index and validates it before switching traffic. On a sample of live requests, the system compares the query model’s identifier with the one recorded on the active index. A mismatch can trigger a rollback.",
+      "The team also measured how many candidates each search shard really needed to return. In its experiments, reducing that number from 1,200 to around 200 cut latency by 34% and CPU use by 17%, with little change in recall. The smaller candidate pool left the final ranking with nearly the same useful choices."
+    ],
+    "why": "A new encoder can produce vectors of exactly the expected size with entirely different meanings. A shape check passes while search quality drops. I’d test the pair with real queries before sending traffic."
+  },
+  {
+    "week": "2026-11-15",
+    "url": "https://careersatdoordash.com/blog/how-doordash-built-a-centralized-gateway-for-ai-agent-tool-access/",
+    "source": "DoorDash",
+    "title": "A shared gateway for agent tools",
+    "summary": [
+      "A coding agent might need a handful of actions spread across a code host, an issue tracker and a monitoring service. Connecting it directly to all three can expose hundreds of choices. It also leaves each integration responsible for tracking who made a request and which permissions apply.",
+      "DoorDash keeps a registry of agents, tool servers, owners and policies. Teams assemble small bundles of tools around a task. When an agent asks what it can do, the gateway filters that bundle for the current user and environment. When the agent calls a tool, the gateway checks permission again.",
+      "The proxy supplies the downstream credentials, limits traffic and records the call. That second check means a permission change can take effect even if the agent still remembers an earlier tool list. DoorDash also separates internal traffic from requests coming through customer-facing products."
+    ],
+    "why": "There are two useful tests for revocation. Does the tool disappear from the next list, and does a running agent fail to call it using the name it already knows? The second test catches a gap the first one can miss."
+  },
+  {
+    "week": "2026-11-22",
+    "url": "https://arxiv.org/abs/2610.22209",
+    "source": "Toma et al. · arXiv",
+    "title": "Does the agent remember, or did it guess?",
+    "summary": [
+      "Suppose a customer moves twice. An assistant may give the right address because it saw the latest message, even while its long-term memory still lists the first apartment. A question about the address would count as a success and leave that inconsistency hidden.",
+      "The FEB-30 benchmark follows 30 different ways a set of facts can evolve. It turns each history into a sequence of documents. Each new document carries just the information introduced at that step, so the system has to retain older facts, recognize corrections and distinguish claims made by different people.",
+      "After every document, the researchers compare the stored facts with the state they expected at that point. They also test what the assistant can answer. Looking at both results reveals when the model filled in a missing fact and when a retrieval failure kept a correctly stored fact out of the answer."
+    ],
+    "why": "I’d add a test that reads the saved address after each move, then start a fresh conversation and ask for a shipping label. If the stored address is right but the label is wrong, the team knows which part of the system to investigate."
+  },
+  {
+    "week": "2026-11-29",
+    "url": "https://redis.io/blog/llm-router-architecture-best-practices",
+    "source": "Redis",
+    "title": "What a model router costs on every request",
+    "summary": [
+      "Autocomplete needs to feel instantaneous. A research agent can spend several seconds choosing its next step. Redis uses that difference to explain where model selection belongs in a serving system, and how much time the selection itself can afford to take.",
+      "A request first passes through access and rate checks. A cache can satisfy a repeat question immediately. For a new request, a fixed rule may already identify the cheapest suitable model. More ambiguous requests can be matched against examples or scored by a predictor that estimates the quality each model will deliver.",
+      "The architecture changes once the router also forwards traffic. It can now enforce a retry budget across providers and react to a rate limit. A connection that drops after half an answer has streamed needs different handling, though. Replaying the whole request could send the user the same text twice."
+    ],
+    "why": "A cheaper model can still make a short request slower if classification adds another round trip. I’d include the router’s own latency and retries in every comparison."
+  },
+  {
+    "week": "2026-12-06",
+    "url": "https://engineering.atspotify.com/2026/10/advancing-generative-recommendation-inference-our-collaboration-with-nvidia-on-tensorrt-llm",
+    "source": "Spotify Engineering",
+    "title": "Why Spotify changed how it serves recommendations",
+    "summary": [
+      "Spotify’s podcast recommender generates sequences of tokens that identify shows in its catalog. Returning a list of recommendations means keeping several possible sequences alive at once. In Spotify’s initial setup, the CPU managed this process, called beam search, outside the GPU engine, and the system repeated some work whenever candidate sequences branched.",
+      "Spotify worked with NVIDIA to move beam search into TensorRT-LLM’s sampling code. The team also found a way to score several candidates in a single request. A mask lets them share the listener’s context while keeping each candidate from influencing the scores of its neighbors.",
+      "The team compressed a listener’s preference vector into a single input token, saving room for recent activity. On a 1.7-billion-parameter Qwen3 model, Spotify reports cost reductions of up to 54% for beam search and 7% for scoring. The same engine change had very different payoffs across the two workloads."
+    ],
+    "why": "A tokens-per-second benchmark would hide the cost of keeping several choices alive. I’d compare engines on the time and cost to produce a ranked list of ten shows, holding recommendation quality constant."
+  },
+  {
+    "week": "2026-12-13",
+    "url": "https://engineering.fb.com/2026/10/19/ml-applications/thin-orchestrator-ai-agent-architecture",
+    "source": "Meta Engineering",
+    "title": "The Thin Orchestrator",
+    "summary": [
+      "Adding one column to a recommendation pipeline at Meta can require changes across three repositories, three languages and up to six stages. The first agent saw every schema, naming convention and code generation rule at once. It would occasionally write perfectly reasonable code for the wrong data source.",
+      "Meta moved the sequence of steps into workflow templates. A router with about 1,300 lines of code checks whether the column already exists, gathers missing inputs and looks for warnings before handing work to one of 14 specialists. Each specialist loads only the instructions for its part of the job. The same validation agent can check both a new column and a pipeline migration.",
+      "Meta says preparing the configuration for a column went from roughly a day with its earlier tooling to under an hour. That measures preparation time. Review still matters, and about two-thirds of the system’s changes go through without substantial human edits."
+    ],
+    "why": "The right rule was already in the prompt. So was the wrong one. Before adding another instruction, I’d try running the failing step with only its own schema and examples. If the error disappears, that’s a good clue about where to draw the boundary between agents."
+  }
+]

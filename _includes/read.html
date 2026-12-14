@@ -1,0 +1,6 @@
+{% for paragraph in include.item.summary %}
+  <p>{{ paragraph | escape }}</p>
+{% endfor %}
+<h4>Why is that important?</h4>
+<p>{{ include.item.why | escape }}</p>
+<a class="text-link" href="{{ include.item.url | escape }}">Read the original <span aria-hidden="true">↗</span></a>

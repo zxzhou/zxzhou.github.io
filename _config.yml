@@ -1,6 +1,6 @@
 # Jekyll config for zxzhou.github.io (GitHub Pages)
 title: Dave Zhou
-description: AI builder. Portfolio and blog.
+description: Dave Zhou builds AI systems in Seattle. Essays, projects and weekly engineering reads.
 baseurl: ""
 url: "https://zxzhou.github.io"
 
@@ -20,3 +20,4 @@ exclude:
   - Gemfile.lock
   - README.md
   - vendor
+  - assets/img/profile.png.bak

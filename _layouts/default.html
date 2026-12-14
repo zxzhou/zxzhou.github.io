@@ -5,17 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Dave Zhou</title>
   <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | escape }}">
-  <meta name="theme-color" content="#f6f5f0">
-  <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <meta name="theme-color" content="#fcfbf8">
+  <link rel="icon" href="{{ '/assets/img/profile.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header wrap">
-  <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Dave Zhou home"><span class="monogram">dz<span>·</span></span><span>Dave Zhou</span></a>
-  <nav aria-label="Main navigation"><a href="{{ '/blogs/' | relative_url }}" {% if page.layout == 'blog' or page.layout == 'post' %}aria-current="page"{% endif %}>Writing</a><a href="{{ '/' | relative_url }}#projects">Projects</a><a href="{{ '/' | relative_url }}#about">About</a><a class="nav-social" href="https://github.com/zxzhou">GitHub ↗</a></nav>
+  <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Dave Zhou home">
+    <img src="{{ '/assets/img/profile.png' | relative_url }}" alt="" width="46" height="46">Dave Zhou
+  </a>
+  <nav aria-label="Main navigation">
+    <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
+    <a href="{{ '/weekly/' | relative_url }}" {% if page.url == '/weekly/' %}aria-current="page"{% endif %}>Weekly Reads</a>
+    <a href="{{ '/blogs/' | relative_url }}" {% if page.layout == 'blog' or page.layout == 'post' %}aria-current="page"{% endif %}>Writing</a>
+    <a href="{{ '/' | relative_url }}#projects">Projects</a>
+  </nav>
 </header>
 <main id="main">{{ content }}</main>
-<footer class="site-footer wrap"><a class="wordmark" href="{{ '/' | relative_url }}">Dave Zhou<span class="footer-note">Building & learning, in the open.</span></a><div><a href="https://github.com/zxzhou">GitHub ↗</a><a href="https://www.linkedin.com/in/zxzhou/">LinkedIn ↗</a><a href="#main">Back to top ↑</a></div></footer>
+<footer class="site-footer wrap">
+  <span>© {{ site.time | date: '%Y' }} Dave Zhou</span>
+  <a href="https://github.com/zxzhou">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/zxzhou/">LinkedIn ↗</a>
+  <a href="#main">Back to top ↑</a>
+</footer>
 <script src="{{ '/controller.js' | relative_url }}" defer></script>
-</body></html>
+</body>
+</html>

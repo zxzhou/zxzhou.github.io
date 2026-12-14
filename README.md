@@ -14,7 +14,8 @@ Open http://127.0.0.1:4000. Jekyll rebuilds on file changes; refresh the browser
 
 ## Content and design
 
-- `index.html`: homepage and inline system illustration.
+- `index.html`: personal introduction, latest weekly read, essays and projects.
+- `_data/weekly.json` stores the public reading notes. The homepage shows the newest entry, and `weekly.html` groups the complete archive by month.
 - `_data/projects.json`: all 12 projects; the first three are featured.
 - `_posts/`: Markdown essays. The latest four appear automatically on the homepage.
 - `_layouts/`: shared shell, writing archive, and article layout.
@@ -22,6 +23,10 @@ Open http://127.0.0.1:4000. Jekyll rebuilds on file changes; refresh the browser
 - `controller.js`: optional enhancement for the native projects disclosure.
 
 Existing blog URLs are retained. The homepage, archive, and posts share navigation and footer styling. Reduced-motion preferences and keyboard navigation are supported.
+
+## Adding a weekly read
+
+Choose one engineering article from the week and verify its original URL. Add one object to `_data/weekly.json` with the Sunday date in `week` (YYYY-MM-DD), a unique HTTPS `url`, `source`, `title`, `summary` and `why`. The date identifies the reading week. Write `summary` as an array of three plain-text paragraphs. Aim for roughly 130–170 words in all. Explain the problem with an example, walk through the design and discuss results or trade-offs. Attribute measurements and preserve their scope. Use `why` for a separate engineering judgment. Include only public copy. The shared template supplies the question heading and link. Check both the home page and `/weekly/#week-YYYY-MM-DD` after building.
 
 ## Build
 

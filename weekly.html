@@ -1,0 +1,25 @@
+---
+layout: default
+title: Weekly Reads
+permalink: /weekly/
+excerpt: Each week I pick one engineering article, explain how the system works and share what I’d take from it.
+---
+<div class="wrap archive">
+  <h1>Weekly Reads</h1>
+  <p class="intro">{{ page.excerpt }} Dates mark the end of each reading week.</p>
+  {% assign picks = site.data.weekly | sort: 'week' | reverse %}
+  {% for item in picks %}
+    {% assign month = item.week | date: '%B %Y' %}
+    {% if month != last_month %}
+      <h2 class="month">{{ month }}</h2>
+      {% assign last_month = month %}
+    {% endif %}
+    <details class="issue" id="week-{{ item.week }}" {% if forloop.first %}open{% endif %}>
+      <summary>
+        {% include metadata.html item=item %}
+        <h3>{{ item.title | escape }}</h3>
+      </summary>
+      <div class="note">{% include read.html item=item %}</div>
+    </details>
+  {% endfor %}
+</div>

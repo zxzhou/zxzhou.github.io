@@ -1,17 +1,17 @@
 [
   {
     "title": "Context Infrastructure Loop",
-    "description": "File-based operating system for AI-assisted work: durable rules, user context, reusable skills, workspace routing, local tools, scheduled agent loops, and compact traces for auditable AI workflows.",
+    "description": "A file-based workspace for AI agents. Shared rules, reusable skills and a map of the workspace help each session pick up where the last one ended.",
     "url": "https://github.com/zxzhou/context-infra-loop"
   },
   {
     "title": "vLLM Offline Inference Framework",
-    "description": "Production-ready, CLI-driven Python framework for large-scale offline LLM inference using vLLM. Data & tensor parallelism, GPU isolation, HuggingFace chat templates, single config file.",
+    "description": "Run batch inference across multiple GPUs from a single configuration file. Choose data or tensor parallelism and control which GPUs each job uses.",
     "url": "https://github.com/zxzhou/vllm_bactch_inference"
   },
   {
     "title": "Auto YouTube Summary Email Agent",
-    "description": "Monitors YouTube channels, extracts transcripts, auto-detects content type (stocks, crypto, podcast, etc.), generates AI summaries via Gemini/OpenAI/Claude, and emails them to you.",
+    "description": "Follow YouTube channels by email. The agent turns new transcripts into summaries tailored to the format of each video.",
     "url": "https://github.com/zxzhou/AutoYoutubeSummaryEmailAgent"
   },
   {
